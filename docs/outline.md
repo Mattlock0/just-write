@@ -4,6 +4,8 @@ An Outline can reference notes anywhere in the vault. Several Outlines can reuse
 
 ## Markdown contract
 
+This variation on [Even for a Little While](design.md#outline) uses a numbered chapter file and a planning note about Varen.
+
 ```md
 ---
 just-write: outline
@@ -13,17 +15,19 @@ levels:
   - Scene
 ---
 
-- Part One
-  - [[01 - Crossing|Crossing]] Mara boards the ferry.
-    - [[The empty deck]]
+- Act I — The fall of the Great Walls
+  - [[01 - The cord|The cord]] Varen inherits his father’s insignia.
+    - [[The Fifth Sentinel]]
 
-      Establish that [[Mara]] recognizes the captain.
+      Let [[Varen]] feel the fibers of the cord before he agrees to stay.
 
-    - The missing key
+    - Footsteps on the steps
 
-      Leave a clue near the till.
+      Can he still pick out a single pair of feet in the crowd?
 
-  - [[The locked cabin]]
+  - The cathedral
+    - [[Behind the barred doors]]
+    - [[The open door]]
 ```
 
 - Indentation determines level. Seed new Outlines from configurable defaults, initially Act → Chapter → Scene. Keep deeper bullets usable even when a level has no name.
@@ -56,11 +60,11 @@ Offer **Create from folder** for a new Outline and **Import from folder** at any
 
 1. Read Markdown files in file explorer order. Include subfolders by default. Offer recursion, hierarchy preservation, and skipping notes already present.
 2. With hierarchy preserved, create unlinked bullets for folders and linked bullets for notes. Flattening keeps traversal order.
-3. Apply independent leading and trailing character counts to folder titles and file basenames, all defaulting to zero. Removing five leading characters from `01 - Crossing.md` produces `[[01 - Crossing|Crossing]]`.
+3. Apply independent leading and trailing character counts to folder titles and file basenames, all defaulting to zero. Removing five leading characters from `01 - The cord.md` produces `[[01 - The cord|The cord]]`.
 4. Insert the list once. Adding another file to the folder later changes only a live folder source in Compile. A writer can import again to extend the Outline.
 
 ## References used by Compile
 
 Use ordinary links for unique linked items. Generate a block ID only when a [Compile exception](compile.md#exceptions) must identify an unlinked item or a particular duplicate occurrence.
 
-When an item gains a unique note link, migrate every affected Compile reference, for example from `[[My Outline#^jw-intro]]` to `[[Introduction]]`. Verify the replacements before removing the generated ID. Preserve user-created IDs, IDs needed for duplicate occurrences, and IDs still referenced elsewhere. If migration is incomplete, retain the ID and report the unresolved references. Retrying must leave already migrated editions intact.
+When an item gains a unique note link, migrate every affected Compile reference, for example from `[[Even for a Little While#^jw-steps]]` to `[[Footsteps on the steps]]`. Verify the replacements before removing the generated ID. Preserve user-created IDs, IDs needed for duplicate occurrences, and IDs still referenced elsewhere. If migration is incomplete, retain the ID and report the unresolved references. Retrying must leave already migrated editions intact.

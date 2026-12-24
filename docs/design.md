@@ -13,22 +13,23 @@ A writer can start with a single paragraph in an ordinary Obsidian note and fini
 
 An **Outline** is a Markdown note that sets the reading order for a story. A novelist can keep one per novel. A short story writer can start with a handful of bullets. Each indentation level represents a layer of the story.
 
-The default levels are **Act → Chapter → Scene**. Writers can customize the levels to fit their story, from a flat list of scenes to a novel divided into parts, acts, chapters, and scenes.
+The [sample Outline](../examples/sample-vault/Writing/Even%20for%20a%20Little%20While.md) for *Even for a Little While* lists three scenes. A writer expanding the story could use the default **Act → Chapter → Scene** levels and try a fourth scene between drafts.
 
 ```md
-- Act I — The disappearance
-  - Chapter 1 — Last ferry
-    - [[The empty crossing]]
-    - Mara finds a key in the till
-  - [[Chapter 2 — The search]]
-    - [[The locked cabin]]
+- Act I — The fall of the Great Walls
+  - [[The cord]]
+    - [[The Fifth Sentinel]]
+    - Footsteps on the steps
+  - The cathedral
+    - [[Behind the barred doors]]
+    - [[The open door]]
 ```
 
-Any bullet can link to a note. The key discovery can stay a plan until the writer links a draft. A chapter and its scenes can all contain prose. A structure note supplies context without adding its text to the manuscript.
+Any bullet can link to a note. The chapter *The cord* and its scenes can all contain prose. A structure note supplies context without adding its text to the manuscript.
 
 The main view shows live word counts. Docking the same Outline in either sidebar switches it to compact story navigation. See [Outline](outline.md) for editing, importing, and sidebar behavior.
 
-Moving the cabin scene above the crossing changes story order. Both notes keep their names, locations, and contents. The list remains the authority on order when edited by hand.
+When should Varen hear the last townspeople run past? Move *Footsteps on the steps* below *Behind the barred doors* to try the moment after the first creak. The idea can stay unlinked until the writer drafts it. Editing the list by hand changes story order while the drafts keep their names, locations, and contents.
 
 ## Compile
 

@@ -4,12 +4,12 @@ Each Compile note describes an independent edition. Multiple editions can use on
 
 ## Example edition
 
-This example shows the intended Markdown layout. Detailed YAML keys illustrate the design and can be finalized during implementation.
+This example builds on the [expanded Outline](outline.md#markdown-contract) for *Even for a Little While*. The edition adds an introduction and leaves out the planned footsteps scene. Detailed YAML keys illustrate the design and can be finalized during implementation.
 
 ````md
 ---
 just-write: compile
-outline: "[[My Outline]]"
+outline: "[[Even for a Little While]]"
 format: docx
 remove-heading: matching
 ---
@@ -29,7 +29,7 @@ levels:
     separator: "* * *"
 ```
 
-# The Empty Crossing
+# Even for a Little While
 
 ![[Copyright]]
 
@@ -39,8 +39,7 @@ levels:
 
 %%
 - [[Introduction]] #unnumbered
-- [[My Outline#^jw-prelude]] #unnumbered
-- [[Alternate ending]] #exclude
+- [[Even for a Little While#^jw-steps]] #exclude
 %%
 ````
 
