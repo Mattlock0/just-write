@@ -265,3 +265,17 @@ this.registerInterval(
 - Developer policies: https://docs.obsidian.md/Developer+policies
 - Plugin guidelines: https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines
 - Style guide: https://help.obsidian.md/style-guide
+
+## Agent skills
+
+### Issue tracker
+
+Keep specs and tickets in local Markdown under `.scratch/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use the five default labels in each ticket’s `Status:` field. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Use a single root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
