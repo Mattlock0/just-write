@@ -1,6 +1,8 @@
-# Obsidian community plugin
+# Just Write
 
 ## Project overview
+
+Before scoping, implementing, or reviewing a feature, read the product principles and relevant feature sections in [Product direction](docs/product.md). For Outline, Compile, or shared manuscript behavior, follow the [architecture](docs/architecture.md) and its feature links.
 
 - Target: Obsidian Community Plugin (TypeScript → bundled JavaScript).
 - Entry point: `src/main.ts` compiled to `main.js` and loaded by Obsidian.
@@ -101,11 +103,9 @@ npm run build
 
 Follow Obsidian's **Developer Policies** and **Plugin Guidelines**. In particular:
 
-- Default to local/offline operation. Only make network requests when essential to the feature.
-- No hidden telemetry. If you collect optional analytics or call third-party services, require explicit opt-in and document clearly in `README.md` and in settings.
+- Keep every feature available offline. No AI features or telemetry.
 - Never execute remote code, fetch and eval scripts, or auto-update plugin code outside of normal releases.
 - Minimize scope: read/write only what's necessary inside the vault. Do not access files outside the vault.
-- Clearly disclose any external services used, data sent, and risks.
 - Respect user privacy. Do not collect vault contents, filenames, or personal information unless absolutely necessary and explicitly consented.
 - Avoid deceptive patterns, ads, or spammy notifications.
 - Register and clean up all DOM, app, and interval listeners using the provided `register*` helpers so the plugin unloads safely.
@@ -152,9 +152,7 @@ Follow Obsidian's **Developer Policies** and **Plugin Guidelines**. In particula
 
 **Don't**
 
-- Introduce network calls without an obvious user-facing reason and documentation.
-- Ship features that require cloud services without clear disclosure and explicit opt-in.
-- Store or transmit vault contents unless essential and consented.
+- Require a cloud service or transmit manuscript content.
 
 ## Common tasks
 
