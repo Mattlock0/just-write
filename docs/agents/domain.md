@@ -1,6 +1,6 @@
 # Domain docs
 
-Just Write uses a single context. Before exploring the codebase, read the root `GLOSSARY.md` and any architecture decision records in `docs/adr/` relevant to the work.
+Just Write uses a single context. Before exploring the codebase, read the [glossary](../GLOSSARY.md) and any architecture decision records in `docs/adr/` relevant to the work.
 
 If either is missing, proceed silently. The domain-modeling skill creates these documents as terms and decisions are settled.
 

@@ -2,42 +2,34 @@
 
 ## Project overview
 
-Before scoping, implementing, or reviewing a feature, read the product principles and relevant feature sections in [Product direction](docs/product.md). For Outline, Compile, or shared manuscript behavior, follow the [architecture](docs/architecture.md) and its feature links.
+Before scoping, implementing, or reviewing a feature, read the product principles and relevant feature sections in [Design](docs/design.md). For Outline, Compile, or shared manuscript behavior, follow the [architecture](docs/architecture.md) and its feature links.
 
 - Target: Obsidian Community Plugin (TypeScript → bundled JavaScript).
 - Entry point: `src/main.ts` compiled to `main.js` and loaded by Obsidian.
 - Required release artifacts: `main.js`, `manifest.json`, and optional `styles.css`.
 
-## Environment & tooling
+## Commands
 
-- Node.js: use current LTS (Node 18+ recommended).
-- **Package manager: npm** (`package.json` defines npm scripts and dependencies).
-- **Bundler: esbuild** (`esbuild.config.mjs` and build scripts depend on it). Alternative bundlers like Rollup or webpack are acceptable for other projects if they bundle all external dependencies into `main.js`.
-- Types: `obsidian` type definitions.
+Use Node.js 24, npm and esbuild. Run commands from the repository root.
 
-### Install
+| Task | Command |
+| --- | --- |
+| Install locked dependencies | `npm ci` |
+| Reset the scratch vault | Close the vault, then run `npm run dev-vault:reset`. This replaces all of `examples/dev-vault/` with the pristine sample. Rebuild afterward. |
+| Watch and deploy | `npm run dev` deploys after each successful rebuild. |
+| Production build | `npm run build` typechecks, bundles and deploys. |
+| Package the example | `npm run build:sample` refreshes ignored plugin files inside `examples/sample-vault/` for distribution. |
+| Generate scale fixtures | `npm run dev-vault:big-books` creates two roughly 200,000-word books. `npm run dev-vault:big-books -- --remove` removes the generated folder. Reload Obsidian if bulk changes are missing. |
+| Typecheck | `npm run typecheck` |
+| Lint | `npm run lint` runs the recommended Obsidian ESLint rules and `npm run lint:css` checks optional `styles.css` with Stylelint. |
+| Test | `npm test` runs Vitest once. Use `npm run test:watch` during development. |
+| Reload in Obsidian | Use the `obsidian:obsidian-cli` skill. From inside this repository's `examples/dev-vault/`, run `obsidian vault info=path`. Only if the path matches this copy, run `obsidian plugin:reload id=just-write` there and check the output. |
 
-```bash
-npm install
-```
+## Architecture rules
 
-### Dev (watch)
-
-```bash
-npm run dev
-```
-
-### Production build
-
-```bash
-npm run build
-```
-
-## Linting
-
-- ESLint is preconfigured with `eslint-plugin-obsidianmd` for Obsidian-specific rules.
-- Run `npm run lint` to lint the project.
-- A GitHub Action automatically lints every commit on all branches.
+- Follow [coding standards](docs/CODING_STANDARDS.md) for UI, data safety and tests. Keep pure logic separate from Obsidian adapters.
+- Use the source of truth described in [architecture](docs/architecture.md). Outline owns order. Compile owns publication choices. A repeated link is a separate occurrence.
+- Prefer current editor content for open notes. Keep edits local to their intended range. Reordering an Outline must leave linked prose unchanged.
 
 ## File & folder conventions
 
@@ -79,11 +71,9 @@ npm run build
 
 ## Testing
 
-- Manual install for testing: copy `main.js`, `manifest.json`, `styles.css` (if any) to:
-    ```
-    <Vault>/.obsidian/plugins/<plugin-id>/
-    ```
-- Reload Obsidian and enable the plugin in **Settings → Community plugins**.
+Open `examples/dev-vault/` as a vault in Obsidian and enable **Settings → Community plugins → Just Write**. Start with **_Start Here**. The first local build seeds the scratch vault if missing. Later builds replace plugin artifacts in `.obsidian/plugins/just-write/` and preserve notes and settings.
+
+Use `JUST_WRITE_VAULT` only to direct a build to another disposable test vault. Reset and scale fixtures always target the repository scratch vault. Never test in the tracked sample or a personal vault. Keep generated binaries and workspace state out of Git.
 
 ## Commands & settings
 
@@ -94,10 +84,7 @@ npm run build
 
 ## Versioning & releases
 
-- Bump `version` in `manifest.json` (SemVer) and update `versions.json` to map plugin version → minimum app version.
-- Create a GitHub release whose tag exactly matches `manifest.json`'s `version`. Do not use a leading `v`.
-- Attach `manifest.json`, `main.js`, and `styles.css` (if present) to the release as individual assets.
-- After the initial release, follow the process to add/update your plugin in the community catalog as required.
+Use Conventional Commits, including squash titles. Follow [the release workflow](docs/development.md#releases). Semantic-release manages version files, unprefixed tags and GitHub assets on `main`. Keep Obsidian's minimum version independent of the plugin version. Run lint, tests and the production build before merging.
 
 ## Security, privacy, and compliance
 
@@ -154,99 +141,18 @@ Follow Obsidian's **Developer Policies** and **Plugin Guidelines**. In particula
 
 - Require a cloud service or transmit manuscript content.
 
-## Common tasks
+## Common operations
 
-### Organize code across multiple files
+See [Common tasks](docs/CODING_STANDARDS.md#common-tasks) for working examples of module layout, command registration, settings persistence and listener cleanup.
 
-**main.ts** (minimal, lifecycle only):
-
-```ts
-import { Plugin } from 'obsidian';
-import { MySettings, DEFAULT_SETTINGS } from './settings';
-import { registerCommands } from './commands';
-
-export default class MyPlugin extends Plugin {
-	settings!: MySettings;
-
-	async onload() {
-		this.settings = Object.assign(
-			{},
-			DEFAULT_SETTINGS,
-			(await this.loadData()) as Partial<MySettings>,
-		);
-		registerCommands(this);
-	}
-}
-```
-
-**settings.ts**:
-
-```ts
-export interface MySettings {
-	enabled: boolean;
-	apiKey: string;
-}
-
-export const DEFAULT_SETTINGS: MySettings = {
-	enabled: true,
-	apiKey: '',
-};
-```
-
-**commands/index.ts**:
-
-```ts
-import { Plugin } from 'obsidian';
-import { doSomething } from './my-command';
-
-export function registerCommands(plugin: Plugin) {
-	plugin.addCommand({
-		id: 'do-something',
-		name: 'Do something',
-		callback: () => doSomething(plugin),
-	});
-}
-```
-
-### Add a command
-
-```ts
-this.addCommand({
-	id: 'your-command-id',
-	name: 'Do the thing',
-	callback: () => this.doTheThing(),
-});
-```
-
-### Persist settings
-
-```ts
-interface MySettings { enabled: boolean }
-const DEFAULT_SETTINGS: MySettings = { enabled: true };
-
-async onload() {
-  this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData() as Partial<MySettings>);
-  await this.saveData(this.settings);
-}
-```
-
-### Register listeners safely
-
-```ts
-this.registerEvent(
-	this.app.workspace.on('file-open', (f) => {
-		/* ... */
-	}),
-);
-this.registerDomEvent(activeWindow, 'resize', () => {
-	/* ... */
-});
-this.registerInterval(
-	window.setInterval(() => {
-		/* ... */
-	}, 1000),
-);
-```
+| Task | Pattern |
+| --- | --- |
+| Add a command | Register a stable ID with `this.addCommand` in the lifecycle. Delegate behavior to a feature module. Use the public Editor API for selections and edits. |
+| Save preferences | Validate `loadData()` against defaults. Await `saveData()` and preserve unrelated keys. |
+| Update frontmatter | Apply the change to the current properties inside `app.fileManager.processFrontMatter` when supported by the minimum app version. |
+| Subscribe to changes | Use `registerEvent`, `registerDomEvent` and `registerInterval` with the owning component. Verify cleanup on reload. |
+| Change UI | Follow [UI standards](docs/CODING_STANDARDS.md#ui) and verify in the scratch vault. |
+| Change manuscript behavior | Add Vitest regression coverage and run the relevant [integration checks](docs/architecture.md#integration-checks). |
 
 ## Troubleshooting
 
@@ -276,4 +182,4 @@ Use the five default labels in each ticket’s `Status:` field. See `docs/agents
 
 ### Domain docs
 
-Use a single root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
+Use a single [glossary](docs/GLOSSARY.md) and `docs/adr/`. See `docs/agents/domain.md`.

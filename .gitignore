@@ -23,3 +23,8 @@ data.json
 
 # Local specs and tickets
 /.scratch/
+
+/examples/dev-vault/
+/examples/sample-vault/.obsidian/plugins/
+/examples/sample-vault/.obsidian/workspace*.json
+/examples/sample-vault/.trash/

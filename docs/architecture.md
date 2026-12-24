@@ -1,6 +1,6 @@
 # Outline and Compile architecture
 
-This is the target design. See the [glossary](../GLOSSARY.md) for shared terms. For editing, docking, counts, and imports, read [Outline](outline.md). For source selection, exceptions, formatting, and output settings, read [Compile](compile.md).
+This is the target design. See the [glossary](GLOSSARY.md) for shared terms. For editing, docking, counts, and imports, read [Outline](outline.md). For source selection, exceptions, formatting, and output settings, read [Compile](compile.md).
 
 ## Ownership and data flow
 
