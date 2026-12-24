@@ -2,49 +2,51 @@ name: Release Obsidian plugin
 
 on:
     push:
-        tags:
-            - '*'
+        branches: [main]
+
+concurrency: release-main
 
 jobs:
-    build:
+    release:
         runs-on: ubuntu-latest
         permissions:
             contents: write
+            issues: write
+            pull-requests: write
             id-token: write
             attestations: write
         steps:
             - uses: actions/checkout@v6
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
 
-            - name: Use Node.js
-              uses: actions/setup-node@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: 24
-                  cache: 'npm'
+                  cache: npm
 
-            - name: Build plugin
-              run: |
-                  npm ci
-                  npm run build
+            - run: npm ci
+            - run: npm run lint
+            - run: npm run build
 
-            - name: Check for optional styles
-              id: styles
-              run: |
-                  [ -f styles.css ] && echo "exists=true" >> "$GITHUB_OUTPUT" || echo "exists=false" >> "$GITHUB_OUTPUT"
+            - name: Run semantic-release
+              id: semantic
+              uses: cycjimmy/semantic-release-action@v8.1.4
+              with:
+                  semantic_version: 25.0.9
+                  extra_plugins: |
+                      @semantic-release/git@11.0.1
+                      conventional-changelog-conventionalcommits@9.3.1
+                      semantic-release-obsidian-plugin@1.2.1
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Attest build provenance
+              if: steps.semantic.outputs.new_release_published == 'true'
               uses: actions/attest@v4
               with:
                   subject-path: |
                       main.js
-                      ${{ steps.styles.outputs.exists == 'true' && 'styles.css' || '' }}
-
-            - name: Create release
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              run: |
-                  tag="${GITHUB_REF#refs/tags/}"
-
-                  gh release create "$tag" \
-                    --title="$tag" \
-                    --draft \
-                    main.js manifest.json ${{ steps.styles.outputs.exists == 'true' && 'styles.css' || '' }}
+                      manifest.json
+                      styles.css
