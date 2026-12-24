@@ -1,7 +1,7 @@
 {
 	"name": "just-write",
 	"version": "1.0.0",
-	"description": "A writing toolkit for Obsidian that gets out of your way so you can Just Write!",
+	"description": "A fiction writing suite for Obsidian that gets out of your way so you can Just Write!",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {
