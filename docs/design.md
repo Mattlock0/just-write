@@ -17,12 +17,12 @@ The [sample Outline](../examples/sample-vault/Writing/Even%20for%20a%20Little%20
 
 ```md
 - Act I — The fall of the Great Walls
-  - [[The cord]]
-    - [[The Fifth Sentinel]]
-    - Footsteps on the steps
-  - The cathedral
-    - [[Behind the barred doors]]
-    - [[The open door]]
+    - [[The cord]]
+        - [[The Fifth Sentinel]]
+        - Footsteps on the steps
+    - The cathedral
+        - [[Behind the barred doors]]
+        - [[The open door]]
 ```
 
 Any bullet can link to a note. The chapter *The cord* and its scenes can all contain prose. A structure note supplies context without adding its text to the manuscript.

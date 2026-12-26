@@ -2,7 +2,7 @@
 	"id": "just-write",
 	"name": "Just Write",
 	"version": "1.0.0",
-	"minAppVersion": "1.0.0",
+	"minAppVersion": "1.7.2",
 	"description": "A fiction writing suite for Obsidian that gets out of your way so you can Just Write!",
 	"author": "Matthew Marchetti",
 	"authorUrl": "https://matthewmarchettibooks.com",

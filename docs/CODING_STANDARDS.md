@@ -2,16 +2,20 @@
 
 ## UI
 
-- Start with a neighboring control or the closest native Obsidian surface. Reuse its components, spacing, typography, theme tokens and keyboard behavior. Scope new CSS to Just Write.
+- **Always use Lucide icons** for UI actions and indicators, including disclosure chevrons, drag handles and direction arrows. Use Obsidian’s `setIcon`, menu and view APIs with Lucide names. Give icon-only controls an accessible label. Markdown content such as highlight markers stays literal.
+- **Start with the native equivalent.** Compare the interaction in Obsidian before designing it. Use its public APIs and components wherever possible. For example, use `EditableFileView` for a renameable file header and compare creation and renaming with Canvas and Bases.
+- **Match Obsidian styling and behavior.** Reuse theme tokens, typography, spacing, focus states, menus, shortcuts and modifier conventions. Scope custom CSS to Just Write. When a native component cannot be embedded, reproduce its relevant behavior and document any remaining differences.
+- **Use the native editor where possible.** For embedded Markdown fields, prefer Obsidian’s bundled CodeMirror 6 extensions for pairing, selection, keymaps and history. Keep custom shortcuts local to the field and preserve normal editing, IME composition and undo.
+- **Treat links as a complete interaction.** Wherever a link can appear, including titles and details, support vault and alias completion, Live Preview, Page Preview with the user's modifier preferences, and modifier-click navigation during editing. Use the same target for preview, navigation and counts. Preserve aliases, paths, headings and block references. Removing the brackets must unlink the item while preserving the text the writer leaves.
 - Put routine actions beside the content they affect. Follow the surrounding save behavior. Reserve confirmation dialogs for decisions where the writer needs to understand a consequence.
-- Compare the result with the reference in the development vault at a similar pane width. Check narrow panes, keyboard focus and light and dark themes. For interaction changes, complete an action through saving and reopening. Review each extra click, mode switch and save.
+- Run the relevant [native interaction checks](development.md#compare-native-interactions) through saving and reopening. Review each extra click, mode switch and save.
 - Report the reference and what you verified. Identify any checks you could not run.
 
 ## Code and data
 
 - Keep lifecycle registration in `src/main.ts`. Put feature code in focused modules and keep pure transformations independent of Obsidian. Test those transformations with Vitest in `tests/`.
 - Use the public Editor API for active selections and edits so undo stays with Obsidian. Use vault and file manager APIs for persisted notes. Apply edits to the current content and preserve unrelated text, properties and links.
-- Cover writes with a regression test where two edits start from the same view and both survive. Test unknown metadata and missing links without silently discarding content.
+- Cover concurrent edits with two cases. Independent changes must both survive. Conflicting changes must preserve the latest source and leave the rejected draft recoverable. Verify unrelated Markdown byte for byte and check that links in details stay out of manuscript order.
 - Keep Node APIs in development tools and tests. Check new Obsidian APIs against `minAppVersion`. Register listeners and timers with their owning component and verify that reload leaves one active registration.
 
 ## Common tasks

@@ -27,6 +27,8 @@ Use Node.js 24, npm and esbuild. Run commands from the repository root.
 
 ## Architecture rules
 
+Just Write is unreleased. Remove superseded formats and behavior without adding compatibility code or migrations.
+
 - Follow [coding standards](docs/CODING_STANDARDS.md) for UI, data safety and tests. Keep pure logic separate from Obsidian adapters.
 - Use the source of truth described in [architecture](docs/architecture.md). Outline owns order. Compile owns publication choices. A repeated link is a separate occurrence.
 - Prefer current editor content for open notes. Keep edits local to their intended range. Reordering an Outline must leave linked prose unchanged.
@@ -151,7 +153,7 @@ See [Common tasks](docs/CODING_STANDARDS.md#common-tasks) for working examples o
 | Save preferences | Validate `loadData()` against defaults. Await `saveData()` and preserve unrelated keys. |
 | Update frontmatter | Apply the change to the current properties inside `app.fileManager.processFrontMatter` when supported by the minimum app version. |
 | Subscribe to changes | Use `registerEvent`, `registerDomEvent` and `registerInterval` with the owning component. Verify cleanup on reload. |
-| Change UI | Follow [UI standards](docs/CODING_STANDARDS.md#ui) and verify in the scratch vault. |
+| Change UI, editors or links | Start with the [native Obsidian and Lucide standards](docs/CODING_STANDARDS.md#ui). Run the relevant [interaction checks](docs/development.md#compare-native-interactions) in the scratch vault. |
 | Change manuscript behavior | Add Vitest regression coverage and run the relevant [integration checks](docs/architecture.md#integration-checks). |
 
 ## Troubleshooting

@@ -10,6 +10,26 @@ See [development commands](../AGENTS.md#commands) and [coding standards](CODING_
 
 CI runs the build, tests and lint on pushes and pull requests across all branches. Run `npm run lint` locally to check the recommended `eslint-plugin-obsidianmd` rules and optional stylesheet.
 
+### Compare native interactions
+
+Use the [scratch vault CLI](#control-the-scratch-vault-from-the-cli) to try the same action in the native surface and the plugin. Pick the rows affected by the change. Check the result after saving and reopening, including the Markdown on disk.
+
+| Surface | What to compare |
+| --- | --- |
+| Canvas or Bases | Create a file, type over the selected **Untitled** in the breadcrumb bar, confirm with Enter, then click the filename to rename again. Try a duplicate name. |
+| Markdown editor | Click at the start, middle and end of text. Try pairing with and without a selection, typing the closing character, nested brackets, apostrophes, undo and redo. Check where the caret lands. |
+| Live Preview | In titles and details, complete a link by filename and alias. Move the caret immediately before, inside and after the brackets. Check hover preview and modifier-click while editing. Remove brackets and verify the saved text and link target. |
+| Main pane and sidebar | Compare at similar widths in light and dark themes. Check keyboard focus, narrow panes, pane-specific clicks and independent folds. Verify shared edits from both panes. |
+| Concurrent editing | In a disposable note, edit the same item in Markdown while an inline draft is open. Confirm that the newer source survives and the draft can be recovered. Repeat on separate items and confirm both edits survive. |
+
+### Control the scratch vault from the CLI
+
+Use the `obsidian:obsidian-cli` skill to run commands, reload the plugin and inspect the rendered view. Run `obsidian help` first. After a build, change to `examples/dev-vault/` and run `obsidian vault info=path`. Stop if it does not match this checkout's scratch vault. Obsidian can fall back to the last focused vault.
+
+With the path verified, run `obsidian plugin:reload id=just-write`. Check the output even when the exit status is zero. Use `obsidian commands` to find command IDs and `obsidian command id=just-write:open-outline` to switch a recognized Markdown note to its Outline view. Reloading the plugin recreates the views. Use `obsidian eval "code=app.workspace.getLeavesOfType('just-write-outline').length"` to check the result and `obsidian dev:errors` to check for exceptions. Use the CLI screenshot command listed by `obsidian help` for visual checks. Repeat the path check whenever the active vault changes.
+
+Capture the current view with `obsidian dev:screenshot path=outline-check.png`. For a render check without rebuilding, use `obsidian eval "code=app.workspace.getLeavesOfType('just-write-outline').forEach(l => l.view.schedule?.())"`. This calls the development plugin's refresh scheduler on each loaded Outline view. Let pending edits finish before inspecting the result.
+
 ## Test a manual installation
 
 Copy `main.js`, `manifest.json` and, when present, `styles.css` directly into `<test-vault>/.obsidian/plugins/just-write/`. Use a disposable vault. Reload Obsidian and enable **Just Write** under **Settings → Community plugins**. Check that the plugin loads and its commands appear.

@@ -32,6 +32,18 @@ export default defineConfig(
 	},
 	...obsidianmd.configs.recommended,
 	{
+		files: ['src/**/*.ts'],
+		rules: {
+			'no-restricted-syntax': [
+				'error',
+				{
+					selector: 'Literal[value=/^[←↑→↓↔↕⇐⇑⇒⇓➜➝➞▶▼◀▲▸▾◂▴]+$/]',
+					message: 'Use an Obsidian Lucide icon for direction and disclosure controls.',
+				},
+			],
+		},
+	},
+	{
 		// Node tooling and fixtures run outside the mobile plugin.
 		files: ['tests/**/*.ts', 'scripts/*.mjs'],
 		languageOptions: { globals: globals.node },

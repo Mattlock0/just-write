@@ -31,7 +31,7 @@ function writeBook(books, title, count, words) {
 	for (let i = 1; i <= count; i++) {
 		if (i % 5 === 1) outline.push(`- Chapter ${Math.ceil(i / 5)}`);
 		const scene = `${title} ${String(i).padStart(3, '0')}`;
-		outline.push(`  - [[${scene}]]`);
+		outline.push(`    - [[${scene}]]`);
 		const size = count === 70 && i === 35 ? 20000 : words;
 		const text = Array.from({ length: size / 10 }, (_, n) => n % 5 ? ' ' + line : '\n\n' + line);
 		writeFileSync(join(folder, scene + '.md'), text.join('').trim() + '\n');
